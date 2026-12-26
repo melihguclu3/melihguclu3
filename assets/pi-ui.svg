@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="128" viewBox="0 0 112 128">
+  <style>@media (prefers-color-scheme: dark){#part-1{fill:#f4f5f8}}</style>
+  <path id="part-1" fill="#141A1E" d="M0 0H62A50 50 0 0 1 62 100H36V88A16 16 0 0 1 52 72H62A22 22 0 0 0 62 28H0Z"/>
+  <path id="part-2" fill="#FF5029" d="M0 128V60A24 24 0 0 1 24 36H62A14 14 0 0 1 62 64H52A24 24 0 0 0 28 88V128Z"/>
+</svg>

@@ -1,39 +1,32 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/hero-dark-tr.svg">
-  <img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/hero-light-tr.svg" width="100%" alt="Melih Güçlü — web, native iOS ve yapay zekâ ürünleri">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/melih-dark-tr.svg">
+  <img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/melih-light-tr.svg" width="100%" alt="Melih Güçlü — Yazılım geliştirici ve tasarımcı">
 </picture>
 
-[English](README.md) · **Türkçe**
+[English](https://github.com/melihguclu3/melihguclu3/blob/main/README.md) · **Türkçe**
 
-# Melih Güçlü
+Ben **Melih Güçlü**. Afyonkarahisar merkezli [Piklo Studio](https://piklos.com/tr)’nun kurucusuyum. Arayüzleri tasarlıyor, arkasındaki servisleri geliştiriyorum. Pi Resto’da masada hesap bölmeden gün sonunda kasa kapatmaya kadar her aşamada çalışıyorum.
 
-Piklo Studio’nun kurucusuyum. Afyonkarahisar’da web, mobil ve işletme yazılımları geliştiriyorum. Bir ürünün arayüzünü tasarlamaktan veri modelini kurmaya, SwiftUI ekranlarını yazmaktan yayına almaya kadar tüm sürecinde çalışıyorum.
+[Portfolyo](https://melihguclu.com.tr/) · [info@piklos.com](mailto:info@piklos.com)
 
-[Piklo Studio](https://piklos.com) · [Portfolio](https://melihguclu.com.tr) · [info@piklos.com](mailto:info@piklos.com)
+## Kullandığım teknolojiler
 
-## Geliştirdiğim ürünler
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-small-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-small-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-dark.svg">
+  <img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-light.svg" width="100%" alt="Rust · C# · Swift · TypeScript · React · PostgreSQL">
+</picture>
 
-<a href="https://megspor.com.tr"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/meg-dark.svg"><img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/meg-light.svg" width="32%" alt="MEG Spor"></picture></a> <a href="https://piklos.com/pi-ui"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/pi-dark.svg"><img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/pi-light.svg" width="32%" alt="Pi UI"></picture></a> <a href="https://piklos.com/pi-suite"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/restaurant-dark.svg"><img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/restaurant-light.svg" width="32%" alt="Piklo Restaurant"></picture></a>
+**Web**  ·  Next.js · React · TypeScript · Tailwind CSS<br>
+**Mobil**  ·  Swift · SwiftUI · React Native · Expo<br>
+**Servisler**  ·  C# · .NET · ASP.NET Core · Rust · Node.js<br>
+**Veri ve altyapı**  ·  PostgreSQL · Redis · Prisma · Docker · Linux
 
-- **[MEG Spor](https://megspor.com.tr)** — Spor salonları ve pilates stüdyoları için üyelik, ders, tahsilat ve personel yönetimi.
-- **[Pi UI](https://piklos.com/pi-ui)** — Ürünlerimizde kullandığımız ortak bileşenler, tasarım kuralları ve arayüz kalıpları.
-- **[Piklo Restaurant](https://piklos.com/pi-suite)** — Masa, adisyon, mutfak ve ödeme akışlarını bir araya getiren restoran yazılımı.
+## Üzerinde çalıştığım ürünler
 
-## Kullandığım araçlar
+[<img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/sportlive-icon.svg" width="24" height="24" align="middle" alt=""> **SportLive**](https://sportlive.com.tr/) — Spor salonları ve pilates stüdyoları için üyelik, ders rezervasyonu ve tahsilat.
 
-| Alan | Teknolojiler |
-| :-- | :-- |
-| Web | Next.js · React · TypeScript · Tailwind CSS |
-| **Native iOS** | **Swift · SwiftUI** |
-| Mobil | React Native · Expo |
-| Backend | Node.js · TypeScript · Rust |
-| Veri | PostgreSQL · Redis · Prisma |
-| Altyapı | Railway · Vercel · Cloudflare |
+[<img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/piresto-icon.png" width="24" height="24" align="middle" alt=""> **Pi Resto**](https://piklos.com/tr/pi-suite) — Masadan mutfağa, mutfaktan kasaya sipariş akışını yöneten restoran yazılımı.
 
-### Yapay zekâ ile çalışma
-
-GPT, Claude, Gemini ve Kimi ile geliştirme, araştırma ve otomasyon; Adobe Firefly ile görsel üretim üzerinde çalışıyorum. Araçları ürün geliştirme sürecinin parçası olarak kullanıyor, ortaya çıkan işi kod ve tasarım açısından kontrol ediyorum.
-
----
-
-**Bir ürün üzerinde konuşalım.** [info@piklos.com](mailto:info@piklos.com) · [piklos.com](https://piklos.com)
+[<img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/pi-ui.svg" width="24" height="24" align="middle" alt=""> **Pi UI**](https://piklos.com/tr/pi-ui) — Web ve mobil uygulamalarda aynı işlemlerin benzer şekilde çalışmasını sağlayan bileşen kütüphanesi.

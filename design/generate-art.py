@@ -1,88 +1,120 @@
-from pathlib import Path
+"""Build standalone profile SVGs. See design/README.md for the inputs."""
+import argparse
 from html import escape
+from math import atan2, cos, degrees, hypot, pi, sin
+from pathlib import Path
+from xml.etree import ElementTree
+
+from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from fontTools.pens.svgPathPen import SVGPathPen
-import argparse
-p=argparse.ArgumentParser()
-p.add_argument('--font',type=Path,required=True)
-p.add_argument('--personal',action='store_true')
-a=p.parse_args()
-ROOT=Path(__file__).resolve().parents[1]
-fonts={w:instantiateVariableFont(TTFont(a.font),{'wght':w}) for w in (450,600,750,900)}
-def text(s,x,y,size,color,weight=600):
- f=fonts[weight]; gs=f.getGlyphSet(); cmap=f.getBestCmap(); scale=size/f['head'].unitsPerEm; paths=[]; advance=0
- for ch in s:
-  glyph=gs[cmap[ord(ch)]]; pen=SVGPathPen(gs); glyph.draw(pen)
-  paths.append(f'<path transform="translate({advance},0)" d="{pen.getCommands()}"/>'); advance+=glyph.width
- return f'<g aria-label="{escape(s)}" fill="{color}" transform="translate({x},{y}) scale({scale},-{scale})">'+''.join(paths)+'</g>'
-def rect(x,y,w,h,fill,stroke='none',r=0): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}"/>'
-def line(x,y,x2,y2,c,width=1):return f'<path d="M{x} {y}L{x2} {y2}" stroke="{c}" stroke-width="{width}" fill="none"/>'
-def svg(body,w,h,title,desc):
- return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc><style>
-.flow{{stroke-dasharray:12 24;animation:travel 6s linear infinite}}.reveal{{animation:reveal 7s ease-in-out infinite}}.step2{{animation-delay:1s}}.step3{{animation-delay:2s}}
-@keyframes travel{{to{{stroke-dashoffset:-144}}}}@keyframes reveal{{0%,100%{{opacity:.35}}25%,75%{{opacity:1}}}}
-@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
-</style>{body}</svg>'''
-def artwork(org,light,tr):
- bg,fg,muted,border,panel=('#f5f7fc','#172235','#536178','#d6deec','#ffffff') if light else ('#0d1420','#f3f6ff','#a3b2ca','#29374d','#142033')
- blue='#3b82f6'; b=rect(0,0,960,420,bg,r=20)
- b+=text('PIKLO STUDIO' if org else 'MELİH GÜÇLÜ  /  PIKLO STUDIO',40,45,15,muted,600)
- b+=line(40,65,920,65,border)
- if org:
-  b+=text('piklo',38,208,138,fg,900)+f'<circle cx="420" cy="195" r="12" fill="{blue}"/>'
-  b+=text('Tasarım. Yazılım.' if tr else 'Design. Engineering.',40,263,31,fg,750)
-  b+=text('Kullanılan ürünler.' if tr else 'Products people use.',40,303,31,blue,750)
- else:
-  b+=text('Melih',38,164,85,fg,750)+text('Güçlü',38,252,85,fg,750)
-  b+=text('Tasarım gözü. Geliştirici eli.' if tr else 'Design-minded. Hands-on.',40,303,27,blue,600)
- # A studio drawing: a browser and a native app connected to one shared system.
- b+=f'<path d="M420 195 H435 Q452 195 452 212 V322 H833" stroke="{border}" stroke-width="2" fill="none"/>'
- b+=f'<path class="flow" d="M420 195 H435 Q452 195 452 212 V322 H833" stroke="{blue}" stroke-width="2" fill="none"/>'
- b+=rect(494,103,347,192,panel,border,12)+line(494,134,841,134,border)
- for x in (511,522,533): b+=f'<circle cx="{x}" cy="119" r="3" fill="{muted}"/>'
- b+=text('piklo.',551,124,13,fg,900)
- b+=rect(510,150,68,125,bg,r=5)
- for y,w in [(166,40),(183,28),(200,34)]: b+=rect(521,y,w,4,muted,r=2)
- b+=rect(521,246,38,14,blue,r=4)
- for i in range(3):
-  b+=f'<g class="reveal step{i+1}">'+rect(593,150+i*38,137,29,bg,border,5)
-  b+=rect(604,160+i*38,7,7,blue,r=2)+rect(620,159+i*38,89-i*15,4,muted,r=2)+rect(620,168+i*38,52,3,border,r=1)+'</g>'
- b+=rect(758,164,122,178,bg,border,19)+rect(802,175,33,5,fg,r=3)
- b+=text('pi',773,211,23,fg,900)+f'<circle cx="797" cy="208" r="3" fill="{blue}"/>'
- for i in range(3): b+=f'<g class="reveal step{i+1}">'+rect(770,222+i*26,98,21,panel,border,5)+rect(779,229+i*26,5,5,blue,r=1)+rect(791,230+i*26,58,3,muted,r=1)+'</g>'
- b+=rect(803,328,32,3,muted,r=2)
- b+=line(40,355,920,355,border)
- b+=text('WEB  /  NATIVE iOS  /  AI',40,389,17,fg,600)
- b+=text('AFYONKARAHİSAR, TÜRKİYE',608,389,15,muted,600)
- return svg(b,960,420,'Piklo Studio' if org else 'Melih Güçlü', 'Web, native iOS and AI product development. Animated illustration of connected web and mobile interfaces.')
-def card(name,kind,light):
- bg,fg,muted,border=('#f5f7fc','#172235','#536178','#d6deec') if light else ('#101a29','#f3f6ff','#a3b2ca','#29374d')
- b=rect(0,0,400,250,bg,border,16)
- col={'meg':'#f16b3b','pi':'#3b82f6','restaurant':'#d57745'}[kind]
- if kind=='meg':
-  for i in range(3):
-   b+=rect(28+i*106,32,90,90,'none',border,8)
-   for j in range(3): b+=rect(39+i*106,47+j*21,64,12,col if i==j else border,r=3)
- elif kind=='pi':
-  b+=rect(28,32,170,38,col,r=19)+rect(213,32,151,38,'none',border,19)
-  b+=f'<path d="M44 51h16m-8-8v16" stroke="{bg}" stroke-width="3"/>'
-  b+=rect(28,89,58,33,col,r=16)+f'<circle cx="69" cy="105" r="11" fill="{fg}"/>'
-  b+=line(111,105,359,105,border,7)+f'<circle cx="213" cy="105" r="9" fill="{col}"/>'
- else:
-  for i in range(3):
-   b+=rect(28+i*114,32,99,90,'none',border,8)
-   b+=rect(38+i*114,43,79,5,col,r=2)
-   b+=rect(38+i*114,63,79,40,border,r=4)
- b+=text(name,28,184,38,fg,750)
- b+=text({'meg':'GYM & STUDIO SOFTWARE','pi':'INTERFACE SYSTEM','restaurant':'RESTAURANT OPERATIONS'}[kind],28,219,13,muted,600)
- b+=f'<path d="M351 165h19v19m0-19-23 23" stroke="{col}" stroke-width="3" fill="none"/>'
- return svg(b,400,250,name,'Product illustration; not a live product screenshot.')
-out=ROOT/'assets'
-out.mkdir(exist_ok=True)
-for light in (False,True):
- theme='light' if light else 'dark'
- for tr in (False,True):
-  (out/f'hero-{theme}{"-tr" if tr else ""}.svg').write_text(artwork(not a.personal,light,tr))
- for name,kind in [('MEG Spor','meg'),('Pi UI','pi'),('Restaurant','restaurant')]:
-  (out/f'{kind}-{theme}.svg').write_text(card(name,kind,light))
+
+HERE = Path(__file__).resolve().parent
+ASSETS = HERE.parent / "assets"
+parser = argparse.ArgumentParser()
+parser.add_argument("--font", type=Path, required=True)
+parser.add_argument("--icons", type=Path, required=True)
+args = parser.parse_args()
+fonts = {w: instantiateVariableFont(TTFont(args.font), {"wght": w}) for w in (520, 660, 780)}
+
+
+def label(value, x, y, size, color, weight=660, tracking=-0.035, center=False):
+    font = fonts[weight]
+    glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
+    em = font["head"].unitsPerEm
+    scale = size / em
+    offset, paths = 0, []
+    for char in value:
+        glyph = glyphs[cmap[ord(char)]]
+        pen = SVGPathPen(glyphs)
+        glyph.draw(pen)
+        if pen.getCommands():
+            paths.append(f'<path transform="translate({offset})" d="{pen.getCommands()}"/>')
+        offset += glyph.width + round(tracking * em)
+    if center:
+        x -= (offset - round(tracking * em)) * scale / 2
+    return (f'<g fill="{color}" transform="translate({x:.2f} {y}) scale({scale} {-scale})">'
+            + "".join(paths) + "</g>")
+
+
+def save(name, height, title, body, style=""):
+    css = ("<style>" + style + "\n@media (prefers-reduced-motion: reduce){"
+           "*{animation:none!important}}</style>") if style else ""
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" '
+           f'viewBox="0 0 1200 {height}" role="img" aria-labelledby="title">\n'
+           f'<title id="title">{escape(title)}</title>\n{css}\n{body}\n</svg>\n')
+    ElementTree.fromstring(svg)
+    (ASSETS / f"{name}.svg").write_text(svg, encoding="utf-8")
+
+
+def stack(theme, compact=False):
+    dark = theme == "dark"
+    ink = "#f2f4fa" if dark else "#181b22"
+    tools = [
+        ("Rust", "rust", ink),
+        ("C#", "csharp", "#bd92ff" if dark else "#6927bb"),
+        ("Swift", "swift", "#ff744a" if dark else "#e04413"),
+        ("TypeScript", "typescript", "#60aaff" if dark else "#2664b2"),
+        ("React", "react", "#61dafb" if dark else "#057798"),
+        ("PostgreSQL", "postgresql", "#8ab6eb" if dark else "#336791"),
+    ]
+    parts = []
+    for i, (name, slug, color) in enumerate(tools):
+        cx = (i % 3 if compact else i) * 200 + 100
+        icon = ElementTree.parse(args.icons / f"{slug}.svg")
+        path = icon.find("{http://www.w3.org/2000/svg}path").get("d")
+        if compact:
+            parts.append(f'<g transform="translate(0 {296*(i//3)}) scale(2)">')
+        parts.append(f'<path fill="{color}" transform="translate({cx-33} 16) scale(2.75)" d="{path}"/>')
+        parts.append(label(name, cx, 126, 30, ink, center=True))
+        if compact:
+            parts.append("</g>")
+    name = "stack-small" if compact else "stack"
+    save(f"{name}-{theme}", 592 if compact else 148, " · ".join(tool[0] for tool in tools), "\n".join(parts))
+
+
+def knot():
+    # A tube sampled on a trefoil. Each rib projects to an ellipse with its
+    # minor axis parallel to the projected tangent. Paint the far side first.
+    ribs = []
+    for i in range(204):
+        t = i * 2 * pi / 204
+        x, y = sin(t) + 2*sin(2*t), cos(t) - 2*cos(2*t)
+        z = -sin(3*t)
+        dx, dy = cos(t) + 4*cos(2*t), -sin(t) + 4*sin(2*t)
+        dz = -3*cos(3*t)
+        angle = degrees(atan2(dy, dx))
+        minor = max(0.7, 64*abs(dz)/hypot(dx, dy, dz))
+        depth = (z + 1) / 2
+        core = f"#{int(50 + 161*depth):02x}{int(13 + 39*depth):02x}08"
+        edge = f"#{int(208 + 47*depth):02x}{int(45 + 114*depth):02x}{int(7 + 82*depth):02x}"
+        ribs.append((z, f'<ellipse transform="translate({x*58:.2f} {y*58:.2f}) rotate({angle:.2f})" '
+                        f'rx="{minor:.2f}" ry="64" fill="{core}" stroke="{edge}" stroke-width="2.7"/>'))
+    return "\n".join(rib for _, rib in sorted(ribs))
+
+
+MOTION = """
+.turn{animation:turn 30s linear infinite}
+@keyframes turn{from{transform:rotate(-22deg)}to{transform:rotate(338deg)}}
+"""
+
+
+def hero(theme, tr):
+    dark = theme == "dark"
+    bg, ink = ("#151516", "#fff9ef") if dark else ("#f7f4ee", "#181718")
+    accent = "#ff6029" if dark else "#df4008"
+    role = "Yazılım geliştirici ve tasarımcı" if tr else "Full-stack developer & designer"
+    body = f'<rect width="1200" height="520" rx="28" fill="{bg}"/>'
+    body += label("Melih", 55, 186, 161, ink, 780, -.052)
+    body += label("Güçlü", 55, 345, 161, ink, 780, -.052)
+    body += f'<circle cx="511" cy="330" r="16" fill="{accent}"/>'
+    body += label(role, 64, 454, 36, ink, 520)
+    body += f'<g transform="translate(900 260)"><g class="turn">{knot()}</g></g>'
+    save("melih-" + theme + ("-tr" if tr else ""), 520, "Melih Güçlü — " + role, body, MOTION)
+
+
+for theme in ("dark", "light"):
+    stack(theme)
+    stack(theme, compact=True)
+    for tr in (False, True):
+        hero(theme, tr)

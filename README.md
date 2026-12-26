@@ -1,39 +1,32 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/hero-dark.svg">
-  <img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/hero-light.svg" width="100%" alt="Melih Güçlü — web, native iOS and AI products">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/melih-dark.svg">
+  <img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/melih-light.svg" width="100%" alt="Melih Güçlü — Full-stack developer &amp; designer">
 </picture>
 
-**English** · [Türkçe](README.tr.md)
+**English** · [Türkçe](https://github.com/melihguclu3/melihguclu3/blob/main/README.tr.md)
 
-# Melih Güçlü
+I’m **Melih Güçlü**, founder of [Piklo Studio](https://piklos.com/en) in Afyonkarahisar, Türkiye. I design interfaces and build the services behind them. For Pi Resto, that includes everything from splitting a bill at the table to closing the till at night.
 
-I’m the founder of [Piklo Studio](https://piklos.com), based in Afyonkarahisar, Türkiye. I build web, mobile and business software, working across interface design, data models, SwiftUI screens and production releases.
+[Portfolio](https://melihguclu.com.tr/) · [info@piklos.com](mailto:info@piklos.com)
 
-[Piklo Studio](https://piklos.com) · [Portfolio](https://melihguclu.com.tr) · [info@piklos.com](mailto:info@piklos.com)
+## My toolkit
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-small-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-small-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-dark.svg">
+  <img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-light.svg" width="100%" alt="Rust · C# · Swift · TypeScript · React · PostgreSQL">
+</picture>
+
+**Web**  ·  Next.js · React · TypeScript · Tailwind CSS<br>
+**Mobile**  ·  Swift · SwiftUI · React Native · Expo<br>
+**Services**  ·  C# · .NET · ASP.NET Core · Rust · Node.js<br>
+**Data & infrastructure**  ·  PostgreSQL · Redis · Prisma · Docker · Linux
 
 ## What I’m building
 
-<a href="https://megspor.com.tr"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/meg-dark.svg"><img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/meg-light.svg" width="32%" alt="MEG Spor"></picture></a> <a href="https://piklos.com/pi-ui"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/pi-dark.svg"><img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/pi-light.svg" width="32%" alt="Pi UI"></picture></a> <a href="https://piklos.com/pi-suite"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/restaurant-dark.svg"><img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/restaurant-light.svg" width="32%" alt="Piklo Restaurant"></picture></a>
+[<img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/sportlive-icon.svg" width="24" height="24" align="middle" alt=""> **SportLive**](https://sportlive.com.tr/) — Memberships, class bookings and front desk payments for gyms and Pilates studios.
 
-- **[MEG Spor](https://megspor.com.tr)** — Memberships, classes, payments and staff operations for gyms and Pilates studios.
-- **[Pi UI](https://piklos.com/pi-ui)** — The shared components, design foundations and interface patterns behind our products.
-- **[Piklo Restaurant](https://piklos.com/pi-suite)** — Restaurant software connecting tables, orders, kitchen workflows and payments.
+[<img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/piresto-icon.png" width="24" height="24" align="middle" alt=""> **Pi Resto**](https://piklos.com/en/pi-suite) — Restaurant software that follows an order from the table to the kitchen and back to the till.
 
-## Tools I work with
-
-| Area | Technologies |
-| :-- | :-- |
-| Web | Next.js · React · TypeScript · Tailwind CSS |
-| **Native iOS** | **Swift · SwiftUI** |
-| Mobile | React Native · Expo |
-| Backend | Node.js · TypeScript · Rust |
-| Data | PostgreSQL · Redis · Prisma |
-| Infrastructure | Railway · Vercel · Cloudflare |
-
-### Working with AI
-
-I work with GPT, Claude, Gemini and Kimi for development, research and automation, and Adobe Firefly for visual work. I use these tools throughout product development and review the resulting code and design myself.
-
----
-
-**Let’s talk about your product.** [info@piklos.com](mailto:info@piklos.com) · [piklos.com](https://piklos.com)
+[<img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/pi-ui.svg" width="24" height="24" align="middle" alt=""> **Pi UI**](https://piklos.com/en/pi-ui) — The component library I use to keep interactions consistent across web and mobile apps.
