@@ -12,8 +12,7 @@ I’m **Melih Güçlü**, founder of [Piklo Studio](https://piklos.com/en) in Af
 ## My toolkit
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-small-dark.svg">
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-small-light.svg">
+  <source media="(max-width: 860px)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-dark.svg">
   <img src="https://raw.githubusercontent.com/melihguclu3/melihguclu3/main/assets/stack-light.svg" width="100%" alt="Rust · C# · Swift · TypeScript · React · PostgreSQL">
 </picture>

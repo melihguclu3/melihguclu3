@@ -47,6 +47,9 @@ def save(name, height, title, body, style=""):
     (ASSETS / f"{name}.svg").write_text(svg, encoding="utf-8")
 
 
+STACK_TITLE = "Rust · C# · Swift · TypeScript · React · PostgreSQL"
+
+
 def stack(theme, compact=False):
     dark = theme == "dark"
     ink = "#f2f4fa" if dark else "#181b22"
@@ -69,8 +72,18 @@ def stack(theme, compact=False):
         parts.append(label(name, cx, 126, 30, ink, center=True))
         if compact:
             parts.append("</g>")
-    name = "stack-small" if compact else "stack"
-    save(f"{name}-{theme}", 592 if compact else 148, " · ".join(tool[0] for tool in tools), "\n".join(parts))
+    return "\n".join(parts)
+
+
+# GitHub rewrites color-scheme queries for an explicit profile theme.
+# Keep the narrow media query independent and paint a matching background.
+def mobile_stack():
+    css = ".night{display:none}@media(prefers-color-scheme:dark){.day{display:none}.night{display:inline}}"
+    groups = []
+    for cls, theme, bg in (("day", "light", "#f6f8fa"), ("night", "dark", "#10151c")):
+        groups.append(f'<g class="{cls}"><rect width="1200" height="632" rx="36" fill="{bg}"/>'
+                      f'<g transform="translate(0 20)">{stack(theme, compact=True)}</g></g>')
+    save("stack-mobile", 632, STACK_TITLE, "\n".join(groups), css)
 
 
 def knot():
@@ -113,8 +126,8 @@ def hero(theme, tr):
     save("melih-" + theme + ("-tr" if tr else ""), 520, "Melih Güçlü — " + role, body, MOTION)
 
 
+mobile_stack()
 for theme in ("dark", "light"):
-    stack(theme)
-    stack(theme, compact=True)
+    save(f"stack-{theme}", 148, STACK_TITLE, stack(theme))
     for tr in (False, True):
         hero(theme, tr)

@@ -1,6 +1,6 @@
 # Profile artwork
 
-The English and Turkish profiles use standalone SVGs. GitHub selects the theme and the narrow layout with `picture`. The cover animates with CSS and respects reduced motion. All text is outlined in Geist so the artwork needs no external fonts, scripts, statistics service or scheduled workflows.
+The English and Turkish profiles use standalone SVGs. Use a width-only source for narrow screens. GitHub rewrites color-scheme conditions for explicit themes, including combined queries. The mobile SVG carries its own background and palette. The cover animates with CSS and respects reduced motion. All text is outlined in Geist so the artwork needs no external fonts, scripts, statistics service or scheduled workflows.
 
 ## Rebuild
 
